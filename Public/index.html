@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deportes | Proyecto Final (Fútbol)</title>
+    <meta name="description" content="Sitio web sobre fútbol con galería local y comentarios dinámicos." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-grid">
+        <div class="header-text">
+          <span class="badge" aria-label="Tema del proyecto">⚽ Proyecto Fútbol</span>
+          <h1>Técnica, equipo y constancia</h1>
+          <p class="subtitle">
+            Preparación física, trabajo en equipo y el aprendizaje continuo en el deporte más hermoso del mundo.
+          </p>
+        </div>
+
+        <aside class="hero-card" role="note" aria-label="Resumen rápido">
+          <h2 class="hero-title">Objetivo del Proyecto</h2>
+          <p class="hero-text">
+            Sitio interactivo con galería local y comentarios en tiempo real usando un backend en Express.
+          </p>
+          <ul class="hero-list">
+            <li>Frontend semántico y responsive</li>
+            <li>Formulario con validación estricta</li>
+            <li>API GET/POST para interacción</li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main id="contenido" class="container">
+      <section class="card" aria-labelledby="intro-title">
+        <h2 id="intro-title" class="section-title">La Esencia del Juego</h2>
+
+        <div class="two-cols">
+          <article class="text-block" aria-labelledby="intro-1">
+            <h3 id="intro-1">¿Por qué engancha tanto?</h3>
+            <p>
+              El fútbol mezcla decisiones rápidas con coordinación colectiva. Un pase bien calculado puede romper líneas, pero requiere comunicación y lectura del juego. La química del equipo lo es todo.
+            </p>
+          </article>
+
+          <article class="text-block" aria-labelledby="intro-2">
+            <h3 id="intro-2">Preparación Invisible</h3>
+            <p>
+              La mejora real aparece cuando se repiten fundamentos y, sobre todo, en la recuperación. Dormir bien, calentar y evitar la sobrecarga hace que el deporte sea sostenible en el tiempo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="section-title">Galería del Equipo</h2>
+        <p class="muted">Momentos clave en la cancha. (Imágenes en <code>public/img/</code>).</p>
+
+        <div class="gallery" role="list">
+          <figure class="gallery-item" role="listitem">
+            <img src="img/futbol1.svg" alt="Balón sobre césped listo para iniciar un partido" loading="lazy" />
+            <figcaption>Control y calma antes del pitazo inicial.</figcaption>
+          </figure>
+          <figure class="gallery-item" role="listitem">
+            <img src="img/futbol2.svg" alt="Jugador entrenando conducción de balón" loading="lazy" />
+            <figcaption>Conducción corta y cambios de ritmo.</figcaption>
+          </figure>
+          <figure class="gallery-item" role="listitem">
+            <img src="img/futbol3.svg" alt="Entrenamiento físico y estiramiento" loading="lazy" />
+            <figcaption>Movilidad para prevenir lesiones.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="comments-title">
+        <h2 id="comments-title" class="section-title">Vestuario (Comentarios)</h2>
+        <p class="muted">Deja tu mejor consejo táctico, rutina o anécdota futbolera.</p>
+
+        <div class="comments-layout">
+          <form id="commentForm" class="form" novalidate aria-describedby="formHelp">
+            <p id="formHelp" class="muted small">
+              Campos obligatorios. Máximo 300 caracteres.
+            </p>
+
+            <div class="field">
+              <label for="name">Jugador / Nombre</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="Ej. El 10 del equipo" required />
+            </div>
+
+            <div class="field">
+              <label for="message">Tu comentario</label>
+              <textarea id="message" name="message" rows="4" maxlength="300" placeholder="¿Qué tip nos compartes hoy?" required></textarea>
+              <small class="hint"><span id="counter" aria-live="polite">0</span>/300 caracteres</small>
+            </div>
+
+            <div class="actions">
+              <button id="submitBtn" type="submit" class="btn-primary">⚽ Enviar a la cancha</button>
+              <button id="resetBtn" type="button" class="btn-secondary">Limpiar</button>
+            </div>
+          </form>
+
+          <section class="comments-section" aria-label="Lista de comentarios">
+            <div class="comments-head">
+              <h3>Últimas jugadas</h3>
+              <button id="refreshBtn" type="button" class="btn-ghost">↻ Actualizar</button>
+            </div>
+
+            <div id="loadingBox" class="loading" hidden>Calentando motores (Cargando)...</div>
+            <ol id="commentsList" class="comments-list"></ol>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Proyecto Universitario: Deportes (Fútbol) — Construido con HTML5, CSS3 y JS Vainilla.</p>
+      </div>
+    </footer>
+
+    <dialog id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <h3 id="modalTitle">Estado</h3>
+        <ul id="errors" class="errors" role="alert" aria-live="assertive"></ul>
+        <button id="closeModalBtn" class="btn-primary">Entendido</button>
+      </div>
+    </dialog>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
